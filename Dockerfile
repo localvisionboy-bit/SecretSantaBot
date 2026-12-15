@@ -10,7 +10,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY santa_bot.py .
 
-# база лежит в томе, чтобы пережить пересоздание контейнера
-VOLUME ["/data"]
+RUN mkdir -p /data
 
 CMD ["python", "santa_bot.py"]
