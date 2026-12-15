@@ -10,5 +10,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY santa_bot.py .
 
+# каталог под базу создаём заранее: без него sqlite не откроет /data/santa.db
+# (VOLUME в Dockerfile нельзя — Railway требует свои Volumes из панели)
+RUN mkdir -p /data
 
 CMD ["python", "santa_bot.py"]
