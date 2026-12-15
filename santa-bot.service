@@ -1,0 +1,21 @@
+[Unit]
+Description=Secret Santa Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# замени на своего пользователя и путь
+User=santa
+WorkingDirectory=/home/santa/santa-bot
+EnvironmentFile=/home/santa/santa-bot/.env
+ExecStart=/home/santa/santa-bot/venv/bin/python /home/santa/santa-bot/santa_bot.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/home/santa/santa-bot
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+services:
+  santa:
+    build: .
+    container_name: santa-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # база на постоянном томе — иначе участники исчезнут при пересоздании
+      DB_PATH: /data/santa.db
+    volumes:
+      - santa_data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+volumes:
+  santa_data:
